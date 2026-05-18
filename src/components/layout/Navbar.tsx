@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -32,7 +34,7 @@ export function Navbar() {
             </nav>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onClick={() => alert('Freighter wallet integration coming soon. Install Freighter browser extension to connect.')}>
               Connect Wallet
             </Button>
           </div>

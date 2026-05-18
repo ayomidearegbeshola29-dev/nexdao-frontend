@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getProposal } from '@/lib/api'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Badge, type BadgeVariant } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, Loader2, ThumbsUp, ThumbsDown } from 'lucide-react'
@@ -70,7 +70,7 @@ export default function ProposalDetailPage({ params }: { params: Promise<{ id: s
                 </span>
               </CardDescription>
             </div>
-            <Badge variant={proposal.status as keyof typeof Badge}>
+            <Badge variant={proposal.status as BadgeVariant}>
               {proposal.status}
             </Badge>
           </div>
@@ -100,11 +100,11 @@ export default function ProposalDetailPage({ params }: { params: Promise<{ id: s
           </div>
 
           <div className="flex items-center gap-3">
-            <Button className="flex-1">
+            <Button className="flex-1" onClick={() => alert('Connect your Freighter wallet to vote. Backend integration coming soon.')}>
               <ThumbsUp className="h-4 w-4 mr-2" />
               Vote For
             </Button>
-            <Button variant="outline" className="flex-1">
+            <Button variant="outline" className="flex-1" onClick={() => alert('Connect your Freighter wallet to vote. Backend integration coming soon.')}>
               <ThumbsDown className="h-4 w-4 mr-2" />
               Vote Against
             </Button>

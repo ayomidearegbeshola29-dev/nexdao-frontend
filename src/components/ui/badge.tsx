@@ -35,4 +35,7 @@ function Badge({ className, variant, ...props }: BadgeProps) {
   )
 }
 
+type BadgeVariant = NonNullable<VariantProps<typeof badgeVariants>['variant']>
+
 export { Badge, badgeVariants }
+export type { BadgeVariant }

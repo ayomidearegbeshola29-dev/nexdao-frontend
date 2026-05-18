@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { getTreasuryBalances } from '@/lib/api'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 import { Loader2, Wallet, Plus } from 'lucide-react'
 
 export default function TreasuryPage() {
@@ -31,10 +32,12 @@ export default function TreasuryPage() {
             DAO treasury balances and management
           </p>
         </div>
-        <Button>
-          <Plus className="h-4 w-4 mr-2" />
-          New Spend Proposal
-        </Button>
+        <Link href="/proposals/create">
+          <Button>
+            <Plus className="h-4 w-4 mr-2" />
+            New Spend Proposal
+          </Button>
+        </Link>
       </div>
 
       <Card className="mb-8">

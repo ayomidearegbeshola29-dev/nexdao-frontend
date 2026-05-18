@@ -1,15 +1,15 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { getProposals } from '@/lib/api'
+import { getProposals, type Proposal } from '@/lib/api'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Badge, type BadgeVariant } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FileText, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 
-function ProposalCard({ proposal }: { proposal: any }) {
+function ProposalCard({ proposal }: { proposal: Proposal }) {
   const total = Number(proposal.votesFor) + Number(proposal.votesAgainst)
   const forPct = total > 0 ? (Number(proposal.votesFor) / total) * 100 : 0
   const quorumPct = Math.min((total / Number(proposal.quorum)) * 100, 100)
@@ -20,7 +20,7 @@ function ProposalCard({ proposal }: { proposal: any }) {
         <CardHeader>
           <div className="flex items-start justify-between">
             <CardTitle className="text-base">{proposal.title}</CardTitle>
-            <Badge variant={proposal.status as keyof typeof Badge}>
+            <Badge variant={proposal.status as BadgeVariant}>
               {proposal.status}
             </Badge>
           </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Users, Loader2 } from 'lucide-react'
+import { Users } from 'lucide-react'
 
 export default function MembersPage() {
   return (

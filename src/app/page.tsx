@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getProposals, getTreasuryBalances, type Proposal, type TreasuryBalance } from '@/lib/api'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Badge, type BadgeVariant } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Wrench, FileText, Wallet, Users, ArrowRight } from 'lucide-react'
@@ -34,7 +34,7 @@ function ProposalCard({ proposal }: { proposal: Proposal }) {
         <CardHeader>
           <div className="flex items-start justify-between">
             <CardTitle className="text-base">{proposal.title}</CardTitle>
-            <Badge variant={proposal.status as keyof typeof Badge}>
+            <Badge variant={proposal.status as BadgeVariant}>
               {proposal.status}
             </Badge>
           </div>
