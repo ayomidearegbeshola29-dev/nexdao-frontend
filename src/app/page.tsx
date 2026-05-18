@@ -82,10 +82,12 @@ export default function DashboardPage() {
             NexDAO governance overview
           </p>
         </div>
-        <Button>
-          <FileText className="h-4 w-4 mr-2" />
-          Create Proposal
-        </Button>
+        <Link href="/proposals/create">
+          <Button>
+            <FileText className="h-4 w-4 mr-2" />
+            Create Proposal
+          </Button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -129,9 +131,11 @@ export default function DashboardPage() {
             <CardContent className="flex flex-col items-center justify-center py-12">
               <FileText className="h-12 w-12 text-muted-foreground mb-4" />
               <p className="text-muted-foreground">No active proposals</p>
-              <Button variant="outline" className="mt-4">
-                Create the first proposal
-              </Button>
+              <Link href="/proposals/create">
+                <Button variant="outline" className="mt-4">
+                  Create the first proposal
+                </Button>
+              </Link>
             </CardContent>
           </Card>
         )}
